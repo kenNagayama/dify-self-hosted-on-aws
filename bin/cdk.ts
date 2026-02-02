@@ -6,14 +6,35 @@ import { UsEast1Stack } from '../lib/us-east-1-stack';
 import { EnvironmentProps } from '../lib/environment-props';
 
 export const props: EnvironmentProps = {
-  awsRegion: 'us-west-2',
+  awsRegion: 'ap-northeast-1',
   awsAccount: process.env.CDK_DEFAULT_ACCOUNT!,
   // Set Dify version
-  difyImageTag: '1.11.4',
+  difyImageTag: '1.9.1',
   // Set plugin-daemon version to stable release
-  difyPluginDaemonImageTag: '0.5.2-local',
+  difyPluginDaemonImageTag: '0.3.1-local',
 
-  // uncomment the below options for less expensive configuration:
+  // sync with DifyDeploymentStack parameters
+  allowedIPv4Cidrs: ['157.71.0.0/16', '157.72.0.0/16', '157.73.0.0/16', '157.74.0.0/16', '157.75.0.0/16'],
+  allowedIPv6Cidrs: ['::1/128'],
+  enableAuroraScalesToZero: true,
+
+  additionalEnvironmentVariables: [
+    { key: 'MAIL_TYPE', value: 'smtp' },
+    { key: 'MAIL_DEFAULT_SEND_FROM', value: 'k-nagayama@travel-planner-2024.com' },
+    { key: 'SMTP_SERVER', value: 'smtp.gmail.com' },
+    { key: 'SMTP_PORT', value: '465' },
+    { key: 'SMTP_USE_TLS', value: 'true' },
+    { key: 'SMTP_USERNAME', value: 'k-nagayama@travel-planner-2024.com' },
+    { key: 'SMTP_PASSWORD', value: { secretName: 'DifySmtpSecretGmailDice', field: 'password' } },
+    { key: 'PASSWORD_RESET_ENABLED', value: 'true' },
+    // Base URLs for email links
+    { key: 'CONSOLE_WEB_URL', value: 'https://d20ek0co15f02g.cloudfront.net' },
+    { key: 'CONSOLE_API_URL', value: 'https://d20ek0co15f02g.cloudfront.net' },
+    { key: 'SERVICE_API_URL', value: 'https://d20ek0co15f02g.cloudfront.net' },
+    { key: 'APP_WEB_URL', value: 'https://d20ek0co15f02g.cloudfront.net' },
+  ],
+
+  // options for less expensive configuration:
   // isRedisMultiAz: false,
   // useNatInstance: true,
   // enableAuroraScalesToZero: true,
