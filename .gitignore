@@ -14,4 +14,4 @@ deploy.yaml
 # It is generally recommended to store the cdk.context.json in git.
 cdk.context.json
 
-spec/
+
